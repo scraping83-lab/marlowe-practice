@@ -3,13 +3,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      strict:
+        type: boolean
+        default: false
 jobs:
   audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: python3 scripts/audit.py
+      - run: python3 scripts/audit.py ${{ inputs.strict && '--strict' || '' }}
       - if: always()
         uses: actions/upload-artifact@v7
         with:
